@@ -1,5 +1,9 @@
 # Kernel Loading
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 ## Compile-time embed
 
 `src/gpu/kernel.rs` embeds PTX with `include_str!` from Cargo `OUT_DIR`:

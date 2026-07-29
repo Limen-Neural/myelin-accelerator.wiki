@@ -1,5 +1,9 @@
 # Glossary
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 | Term | Meaning here |
 |------|----------------|
 | **sm_120** | CUDA arch target for RTX 5080 / Blackwell-class |

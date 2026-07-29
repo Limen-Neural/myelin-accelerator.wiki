@@ -1,5 +1,9 @@
 # Bitpacking
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 Host-side utilities in `src/bitpacking.rs` (always available; no `cuda` feature required).
 
 ## Binary (1-bit)

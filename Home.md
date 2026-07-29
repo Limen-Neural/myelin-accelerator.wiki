@@ -1,5 +1,9 @@
 # myelin-accelerator
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 **Blackwell-first CUDA kernels + safe Rust FFI for neuromorphic inference, SAT search, and routing-heavy GPU work.**
 
 **Version:** 0.1.0 | **Edition:** 2024 | **License:** MIT OR Apache-2.0

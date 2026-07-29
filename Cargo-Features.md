@@ -1,5 +1,9 @@
 # Cargo Features
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 From `Cargo.toml` @ `7ed09a8`:
 
 | Feature | Effect |

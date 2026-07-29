@@ -1,5 +1,9 @@
 # Architecture
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 Canonical detail: [docs/ARCHITECTURE.md](https://github.com/Limen-Neural/myelin-accelerator/blob/main/docs/ARCHITECTURE.md) on `main`.
 
 ## Owns (this crate)

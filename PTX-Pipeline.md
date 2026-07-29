@@ -1,5 +1,9 @@
 # PTX Pipeline
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 ## Cargo `build.rs`
 
 When building with GPU tooling available, `build.rs` runs `nvcc -ptx` on `cu/*.cu` and writes `*_sm_120.ptx` into `OUT_DIR`. Those artifacts are then `include_str!`'d by `kernel.rs`.
