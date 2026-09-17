@@ -2,36 +2,41 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+Workflows: `.github/workflows/ci.yml` (main @ `26651ca`) and `.github/workflows/docker-cuda.yml`.
 
-Workflow: `.github/workflows/ci.yml` (main @ `7ed09a8`).
-
-## Jobs
+## Jobs (`ci.yml`)
 
 | Job | Runner | What |
 |-----|--------|------|
-| **Lint** | `ubuntu-latest` | `cargo fmt --check`, clippy `--no-default-features` |
-| **CPU checks** | `ubuntu-latest` | `cargo test --locked`, debug + release build without defaults |
-| **CUDA build [self-hosted] (sm_120)** | `[self-hosted, linux, x64, gpu, cuda]` | CUDA build + PTX validation (debug + release in one job) |
+| **Lint** | `ubuntu-latest` | `cargo fmt --check`, clippy (`--no-default-features`) |
+| **CPU checks** | `ubuntu-latest` | `cargo test --locked`, debug + release builds without defaults, CPU bench-example compile |
+| **CUDA PTX compile [cloud, toolkit 13.3.1]** | `nvidia/cuda:13.3.1-devel` container (pinned digest) | Build + clippy with `cuda` feature, verify PTX is non-stub and ternary symbols present, offline `ptxas` assemble (sm_120), upload PTX artifacts |
+| **CUDA build [self-hosted] (sm_120)** | `[self-hosted, linux, x64, gpu, cuda]` | CUDA build (debug + release) + PTX validation, GPU golden tests (`-- --ignored`), short GPU benchmark (`bench,cuda`), upload PTX artifacts |
 
-Triggers: PR, push to `main`, `workflow_dispatch`.
+Triggers: PR, push to `main`, `workflow_dispatch`. Permissions: `contents: read`. Env: `RUSTFLAGS=-D warnings`.
 
-Permissions: `contents: read`. Env: `RUSTFLAGS=-D warnings`.
+## `docker-cuda.yml`
+
+**Docker CUDA 13.3.1** — builds the image (compile-only on GH-hosted runners) against the CUDA 13.3.1 devel image on PR / push to `main`.
 
 ## Self-hosted notes
 
-- Job targets labels documented in the workflow comments.  
-- If no runner matches, the job queues until pool timeout.  
+- Job targets labels documented in the workflow comments.
+- If no runner matches, the job queues until pool timeout.
 - PTX artifacts uploaded under per-profile names when the job runs.
+- The `cuda-build` job checks `nvcc --version` (required) and runs `nvidia-smi` (informational).
 
 ## Local parity
 
-Match lint + CPU checks on every change; run CUDA path on a labeled GPU machine before claiming device-side correctness.
+Match lint + CPU checks on every change; run the CUDA path on a labeled GPU machine before claiming device-side correctness.
+
+```bash
+cargo fmt --check
+cargo clippy --locked --no-default-features -- -D warnings
+cargo test --locked
+cargo test --features cuda -- --ignored   # GPU goldens: real device + PTX load required
+```
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `7ed09a8` (main)*
-*Cubic wiki outline: [home-introduction](https://www.cubic.dev/wikis/Limen-Neural/myelin-accelerator?page=home-introduction) (source commit 7ed09a8)*
-
+*Last updated: September 16, 2026 · Package tip: `26651ca` (main @ 0.2.0) · KAI*

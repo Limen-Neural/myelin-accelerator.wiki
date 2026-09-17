@@ -2,8 +2,6 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
 ## Cargo `build.rs`
 
 When building with GPU tooling available, `build.rs` runs `nvcc -ptx` on `cu/*.cu` and writes `*_sm_120.ptx` into `OUT_DIR`. Those artifacts are then `include_str!`'d by `kernel.rs`.
@@ -28,8 +26,5 @@ When building with GPU tooling available, `build.rs` runs `nvcc -ptx` on `cu/*.c
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `7ed09a8` (main)*
-*Cubic wiki outline: [home-introduction](https://www.cubic.dev/wikis/Limen-Neural/myelin-accelerator?page=home-introduction) (source commit 7ed09a8)*
+*Last updated: September 16, 2026 · Package tip: `26651ca` (main @ 0.2.0) · KAI*
 

@@ -2,8 +2,6 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
 ## Compile-time embed
 
 `src/gpu/kernel.rs` embeds PTX with `include_str!` from Cargo `OUT_DIR`:
@@ -11,6 +9,7 @@
 - `spiking_network_sm_120.ptx`
 - `vector_similarity_sm_120.ptx`
 - `satsolver_sm_120.ptx`
+- `ternary_gemm_sm_120.ptx` (packed ternary GEMV/GEMM, 0.2.0)
 
 There is **no runtime filesystem lookup** of PTX files; bytes travel with the binary.
 
@@ -34,8 +33,5 @@ See [Kernels](Kernels) for the full registered list. `get_function(name)` return
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `7ed09a8` (main)*
-*Cubic wiki outline: [home-introduction](https://www.cubic.dev/wikis/Limen-Neural/myelin-accelerator?page=home-introduction) (source commit 7ed09a8)*
+*Last updated: September 16, 2026 · Package tip: `26651ca` (main @ 0.2.0) · KAI*
 

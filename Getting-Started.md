@@ -2,8 +2,6 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
 ## Dependency
 
 ```toml
@@ -46,7 +44,8 @@ if !gpu.is_ready() {
     // no device, PTX load failure, or stream failure → CPU-safe fallback instance
     return;
 }
-// high-level wrappers: poisson_encode, satsolver_extract, satsolver_aux_reduce_best, …
+// high-level wrappers: poisson_encode, satsolver_extract, satsolver_aux_reduce_best,
+//                         ternary_gemv, ternary_gemm, …
 // advanced: gpu.kernels()?.get_function("lif_step") + cust launch
 ```
 
@@ -62,8 +61,5 @@ See [Testing](Testing) and [CI and Quality](CI-and-Quality). Agent recipes also 
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `7ed09a8` (main)*
-*Cubic wiki outline: [home-introduction](https://www.cubic.dev/wikis/Limen-Neural/myelin-accelerator?page=home-introduction) (source commit 7ed09a8)*
+*Last updated: September 16, 2026 · Package tip: `26651ca` (main @ 0.2.0) · KAI*
 

@@ -2,18 +2,17 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
 **Blackwell-first CUDA kernels + safe Rust FFI for neuromorphic inference, SAT search, and routing-heavy GPU work.**
 
-**Version:** 0.1.0 | **Edition:** 2024 | **License:** MIT OR Apache-2.0
+**Version:** 0.2.0 | **Edition:** 2024 | **License:** MIT OR Apache-2.0
 
-Low-level compute layer: first-party `cu/*.cu` → PTX (`sm_120`), `cust` load/launch wrappers, host binary/ternary bitpacking, and a CPU-safe stub when `cuda` is off. Not an experiment orchestrator or training framework.
+Low-level compute layer: first-party `cu/*.cu` → PTX (`sm_120`), `cust` load/launch wrappers, host binary/ternary bitpacking, **group-scaled packed ternary GEMV/GEMM kernels** for SAAQ-style quantized inference, and a CPU-safe stub when `cuda` is off. Not an experiment orchestrator or training framework.
 
 ## Features
 
 | Area | Capability |
 |------|------------|
+| Quantized matmul | **Packed ternary GEMV/GEMM** (`cu/ternary_gemm.cu`): `y = scale(W) @ x`, `C = scale(W) @ B`, group-scaled f32 scales, optional zero-trit skipping, NVTX ranges |
 | Spiking | Poisson encode, LIF, STDP, reduce passes |
 | Similarity / routing | Batched cosine + warp top-k |
 | SAT | Parallel walkers, aux reduce (no hot-path `atomicMin`) |
@@ -25,7 +24,7 @@ Low-level compute layer: first-party `cu/*.cu` → PTX (`sm_120`), `cust` load/l
 
 | Symbol | Role |
 |--------|------|
-| `GpuAccelerator` | Context + launches |
+| `GpuAccelerator` | Context + launches (incl. `ternary_gemv` / `ternary_gemm`) |
 | `GpuContext` | Device / primary context |
 | `GpuBuffer` | Device buffer helper |
 | `KernelModule` | Loaded PTX + `get_function` |
@@ -41,7 +40,7 @@ Low-level compute layer: first-party `cu/*.cu` → PTX (`sm_120`), `cust` load/l
 | [Architecture](Architecture) | Ownership boundary |
 | [Hardware Targets](Hardware-Targets) | sm_120 / VRAM discipline |
 | [Project Structure](Project-Structure) | Tree |
-| [Kernels](Kernels) | Spiking, SAT, similarity symbols |
+| [Kernels](Kernels) | Spiking, SAT, similarity, ternary symbols |
 | [Bitpacking](Bitpacking) | Host pack layouts |
 | [GpuAccelerator API](GpuAccelerator-API) | Wrappers vs raw launches |
 | [Kernel Loading](Kernel-Loading) | PTX embed + JIT |
@@ -49,7 +48,7 @@ Low-level compute layer: first-party `cu/*.cu` → PTX (`sm_120`), `cust` load/l
 | [Cargo Features](Cargo-Features) | Feature matrix |
 | [PTX Pipeline](PTX-Pipeline) | build.rs / CMake |
 | [Testing](Testing) | CPU + ignored GPU |
-| [CI and Quality](CI-and-Quality) | GHA + self-hosted CUDA |
+| [CI and Quality](CI-and-Quality) | GHA + CUDA 13.3.1 |
 | [Benchmarking](Benchmarking) | `examples/benchmark` |
 | [Ecosystem](Ecosystem) | Consumers / siblings |
 | [Glossary](Glossary) | Terms |
@@ -90,8 +89,4 @@ Dual-licensed under MIT or Apache-2.0 at your option.
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `7ed09a8` (main)*
-*Cubic wiki outline: [home-introduction](https://www.cubic.dev/wikis/Limen-Neural/myelin-accelerator?page=home-introduction) (source commit 7ed09a8)*
-
+*Last updated: September 16, 2026 · Package tip: `26651ca` (main @ 0.2.0) · KAI*

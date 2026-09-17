@@ -2,8 +2,6 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
 Canonical detail: [docs/ARCHITECTURE.md](https://github.com/Limen-Neural/myelin-accelerator/blob/main/docs/ARCHITECTURE.md) on `main`.
 
 ## Owns (this crate)
@@ -35,7 +33,7 @@ Canonical detail: [docs/ARCHITECTURE.md](https://github.com/Limen-Neural/myelin-
 
 - corinth-canal — routing / SAAQ GPU primitives  
 - SNN / Spikenaut-class stacks — encode, LIF, rate, STDP when wrapped  
-- Quant prototypes — packing + future ternary GEMV/GEMM  
+- Quant prototypes — packing + packed ternary GEMV/GEMM (shipped in 0.2.0)  
 - SAT research — satsolver path  
 - Telemetry experiments — launches + nvtx  
 
@@ -51,8 +49,5 @@ Depend on **crate-root re-exports**, not private `src/gpu/*` or raw `OUT_DIR` PT
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `7ed09a8` (main)*
-*Cubic wiki outline: [home-introduction](https://www.cubic.dev/wikis/Limen-Neural/myelin-accelerator?page=home-introduction) (source commit 7ed09a8)*
+*Last updated: September 16, 2026 · Package tip: `26651ca` (main @ 0.2.0) · KAI*
 

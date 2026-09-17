@@ -2,11 +2,20 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
 Device sources under `cu/`. Symbols registered in `KernelModule::load` (`src/gpu/kernel.rs`).
 
 ## PTX modules → symbols
+
+### `ternary_gemm` (`cu/ternary_gemm.cu`) — shipped in 0.2.0
+
+Group-scaled ternary device matmul (GH #9 / #26):
+
+| Symbol | Role |
+|--------|------|
+| `ternary_gemv` | `y = scale(W) @ x` — M×K ternary × K vector; optional zero-trit skip |
+| `ternary_gemm` | `C = scale(W) @ B` — M×K ternary × K×N dense, B/C row-major f32 |
+
+16 ternary values per `u32`; per-group f32 scales (`group_size` validated > 0). Block 256, grid = ceil(m/256), NVTX ranges around each launch. Compiled to `ternary_gemm_sm_120.ptx`.
 
 ### `spiking_network` (`cu/spiking_network.cu`)
 
@@ -51,6 +60,7 @@ Shared device helpers: `cu/common.cuh`.
 - `poisson_encode` / `_async`
 - `satsolver_extract` / `_async`
 - `satsolver_aux_reduce_best` / `_async`
+- **`ternary_gemv` / `_async`** and **`ternary_gemm` / `_async`** (0.2.0)
 
 Other registered kernels are available via `kernels()?.get_function("…")` + `cust` launch until dedicated methods land. Prefer growing stable methods for anything shared across consumers.
 
@@ -58,11 +68,8 @@ Other registered kernels are available via `kernels()?.get_function("…")` + `c
 
 - SAT: multi-pass reduce; hot path avoids `atomicMin` serialization.
 - Top-k similarity: parallel warp selection + block merge, not single-thread tail.
+- Ternary GEMV/GEMM: row-major packed weights, one block per row (block 256), `skip_zeros` to bypass zero trits on device.
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `7ed09a8` (main)*
-*Cubic wiki outline: [home-introduction](https://www.cubic.dev/wikis/Limen-Neural/myelin-accelerator?page=home-introduction) (source commit 7ed09a8)*
-
+*Last updated: September 16, 2026 · Package tip: `26651ca` (main @ 0.2.0) · KAI*

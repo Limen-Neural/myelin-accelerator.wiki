@@ -2,9 +2,7 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
-Wiki map for **Limen-Neural/myelin-accelerator**, grounded in package `main` @ `7ed09a8`.
+Wiki map for **Limen-Neural/myelin-accelerator**, grounded in package `main` @ `26651ca`.
 
 **Cubic wiki** (AI outline used as topology, same source commit):  
 https://www.cubic.dev/wikis/Limen-Neural/myelin-accelerator?page=home-introduction
@@ -49,8 +47,5 @@ Low-level, reusable GPU compute for neuromorphic / routing / SAT workloads: firs
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `7ed09a8` (main)*
-*Cubic wiki outline: [home-introduction](https://www.cubic.dev/wikis/Limen-Neural/myelin-accelerator?page=home-introduction) (source commit 7ed09a8)*
+*Last updated: September 16, 2026 · Package tip: `26651ca` (main @ 0.2.0) · KAI*
 
