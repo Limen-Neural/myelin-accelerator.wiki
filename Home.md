@@ -2,6 +2,10 @@
 
 [![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/myelin-accelerator?branch=main)
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 > Mirrored from **Devin DeepWiki** (generated 2026-09-19, commit `26651ca0`, branch `main`),
 > mirrored by **Devin (Cognition)** 2026-09-18 against `main` @ `26651ca`.
 >
