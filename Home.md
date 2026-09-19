@@ -94,3 +94,38 @@ Dual-licensed under MIT or Apache-2.0 at your option.
 *Last updated: September 18, 2026 · Package tip: `26651ca` (main @ 0.2.0) · Devin (Cognition)*
 
 *Devin DeepWiki: [myelin-accelerator](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/myelin-accelerator?branch=main) @ `26651ca`*
+
+## Devin DeepWiki mirror
+
+Mirrored from **Devin DeepWiki** (generated 2026-09-19, commit `26651ca`, branch `main`) by **Devin (Cognition)**.
+
+- [1. Overview](deepwiki/1-Overview)
+- [1.1. Getting Started](deepwiki/1.1-Getting-Started)
+- [1.2. Repository Layout](deepwiki/1.2-Repository-Layout)
+- [2. Core Architecture](deepwiki/2-Core-Architecture)
+- [2.1. Public API and Feature Flags](deepwiki/2.1-Public-API-and-Feature-Flags)
+- [2.2. GPU Abstraction Layer (src/gpu/)](deepwiki/2.2-GPU-Abstraction-Layer-srcgpu)
+- [2.2.1. GpuAccelerator](deepwiki/2.2.1-GpuAccelerator)
+- [2.2.2. GpuContext, GpuBuffer, and GpuError](deepwiki/2.2.2-GpuContext-GpuBuffer-and-GpuError)
+- [2.2.3. KernelModule and PTX Loading](deepwiki/2.2.3-KernelModule-and-PTX-Loading)
+- [2.3. CPU Stub (src/gpu_stub.rs)](deepwiki/2.3-CPU-Stub-srcgpu-stubrs)
+- [3. CUDA Kernels (cu/)](deepwiki/3-CUDA-Kernels-cu)
+- [3.1. Shared Utilities (cu/common.cuh)](deepwiki/3.1-Shared-Utilities-cucommoncuh)
+- [3.2. Spiking Network Kernels (cu/spiking_network.cu)](deepwiki/3.2-Spiking-Network-Kernels-cuspiking-networkcu)
+- [3.3. SAT Solver Kernels (cu/satsolver.cu)](deepwiki/3.3-SAT-Solver-Kernels-cusatsolvercu)
+- [3.4. Vector Similarity Kernels (cu/vector_similarity.cu)](deepwiki/3.4-Vector-Similarity-Kernels-cuvector-similaritycu)
+- [3.5. Ternary GEMM Kernels (cu/ternary_gemm.cu)](deepwiki/3.5-Ternary-GEMM-Kernels-cuternary-gemmcu)
+- [4. Bitpacking System (src/bitpacking.rs)](deepwiki/4-Bitpacking-System-srcbitpackingrs)
+- [4.1. Binary and Ternary Packing](deepwiki/4.1-Binary-and-Ternary-Packing)
+- [4.2. Group Scaling and Reference Implementations](deepwiki/4.2-Group-Scaling-and-Reference-Implementations)
+- [5. Build System](deepwiki/5-Build-System)
+- [5.1. Cargo Build Script (build.rs)](deepwiki/5.1-Cargo-Build-Script-buildrs)
+- [5.2. CMake Integration](deepwiki/5.2-CMake-Integration)
+- [5.3. Docker and Container Build](deepwiki/5.3-Docker-and-Container-Build)
+- [6. Testing and CI](deepwiki/6-Testing-and-CI)
+- [6.1. Test Suite](deepwiki/6.1-Test-Suite)
+- [6.2. CI Pipeline (.github/workflows/ci.yml)](deepwiki/6.2-CI-Pipeline-githubworkflowsciyml)
+- [7. Benchmarking](deepwiki/7-Benchmarking)
+- [7.1. Benchmark Harness and Reporting](deepwiki/7.1-Benchmark-Harness-and-Reporting)
+- [7.2. Profiling and Developer Tooling](deepwiki/7.2-Profiling-and-Developer-Tooling)
+- [8. Glossary](deepwiki/8-Glossary)
