@@ -6,12 +6,39 @@
 
 *Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
 
-> Mirrored from **Devin DeepWiki** (generated 2026-09-19, commit `26651ca0`, branch `main`),
-> mirrored by **Devin (Cognition)** 2026-09-18 against `main` @ `26651ca`.
->
+**Blackwell-first CUDA kernels + safe Rust FFI for neuromorphic inference, SAT search, and routing-heavy GPU work.**
+
+
+
+
+| Area | Capability |
+|------|------------|
+| Quantized matmul | **Packed ternary GEMV/GEMM** (`cu/ternary_gemm.cu`): `y = scale(W) @ x`, `C = scale(W) @ B`, group-scaled f32 scales, optional zero-trit skipping, NVTX ranges |
+| Spiking | Poisson encode, LIF, STDP, reduce passes |
+| Similarity / routing | Batched cosine + warp top-k |
+| SAT | Parallel walkers, aux reduce (no hot-path `atomicMin`) |
+| Host packing | Binary (1-bit) / ternary (2-bit) layouts |
+| Build | `build.rs` / CMake `nvcc -ptx`, embedded PTX |
+| Features | default stub · `cuda` · `bench` |
+
+> Mirrored from **Devin DeepWiki** (generated 2026-09-19, commit `26651ca0`, branch `main`) by **Devin (Cognition)** against `main` @ `26651ca`.
 > Source: [Devin wiki](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/myelin-accelerator?branch=main)
 
-## Pages
+## Start here
+
+| Section | What's inside |
+|---------|---------------|
+| [1. Overview](1-Overview) | The project follows a "Blackwell-first" philosophy, optimizing for RTX 5080-class hardware while maintaining a… |
+| [2. Core Architecture](2-Core-Architecture) | The myelin-accelerator codebase is structured into a three-layer hierarchy designed to provide safe, high-perf… |
+| [3. CUDA Kernels (cu/)](3-CUDA-Kernels-cu) | The myelin-accelerator repository contains a suite of high-performance CUDA kernels specialized for neuromorph… |
+| [4. Bitpacking System (src/bitpacking.rs)](4-Bitpacking-System-srcbitpackingrs) | The bitpacking module serves as the host-side data preparation layer for the Myelin Accelerator. Its primary p… |
+| [5. Build System](5-Build-System) | The myelin-accelerator build system is a multi-tool pipeline designed to bridge the Rust host environment with… |
+| [6. Testing and CI](6-Testing-and-CI) | This section provides a high-level overview of the testing strategy and Continuous Integration (CI) infrastruc… |
+| [7. Benchmarking](7-Benchmarking) | This page covers the benchmarking infrastructure provided by examples/benchmark.rs, designed to measure and va… |
+| [8. Glossary](8-Glossary) | This glossary defines codebase-specific terms, abbreviations, architectural components, and domain concepts us… |
+
+<details>
+<summary><b>Full index</b> — 30 pages</summary>
 
 - [1. Overview](1-Overview)
 - [1.1. Getting Started](1.1-Getting-Started)
@@ -43,3 +70,11 @@
 - [7.1. Benchmark Harness and Reporting](7.1-Benchmark-Harness-and-Reporting)
 - [7.2. Profiling and Developer Tooling](7.2-Profiling-and-Developer-Tooling)
 - [8. Glossary](8-Glossary)
+
+</details>
+
+---
+
+*Last updated: 2026-09-18*
+*Updated by: Devin (Cognition)*
+*Package tip reference: `26651ca` (main)*
