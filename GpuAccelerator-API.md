@@ -56,4 +56,4 @@ let f = gpu.kernels()?.get_function("cosine_similarity_top_k")?;
 
 ---
 
-*Last updated: September 16, 2026 · Package tip: `26651ca` (main @ 0.2.0) · KAI*
+*Last updated: September 18, 2026 · Package tip: `26651ca` (main @ 0.2.0) · Devin (Cognition)*

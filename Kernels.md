@@ -72,4 +72,4 @@ Other registered kernels are available via `kernels()?.get_function("…")` + `c
 
 ---
 
-*Last updated: September 16, 2026 · Package tip: `26651ca` (main @ 0.2.0) · KAI*
+*Last updated: September 18, 2026 · Package tip: `26651ca` (main @ 0.2.0) · Devin (Cognition)*

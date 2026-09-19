@@ -89,4 +89,6 @@ Dual-licensed under MIT or Apache-2.0 at your option.
 
 ---
 
-*Last updated: September 16, 2026 · Package tip: `26651ca` (main @ 0.2.0) · KAI*
+*Last updated: September 18, 2026 · Package tip: `26651ca` (main @ 0.2.0) · Devin (Cognition)*
+
+*Devin DeepWiki: [myelin-accelerator](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/myelin-accelerator?branch=main) @ `26651ca`*
