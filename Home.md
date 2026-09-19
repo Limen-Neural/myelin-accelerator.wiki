@@ -1,5 +1,7 @@
 # myelin-accelerator
 
+[![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/myelin-accelerator?branch=main)
+
 ![Wiki hero](assets/hero-16x9.jpg)
 
 **Blackwell-first CUDA kernels + safe Rust FFI for neuromorphic inference, SAT search, and routing-heavy GPU work.**
