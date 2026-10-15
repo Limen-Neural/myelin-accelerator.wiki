@@ -166,3 +166,24 @@ sequenceDiagram
     Accel-->>App: GpuResult
 ```
 Sources: [docs/ARCHITECTURE.md:135-149](), [src/gpu/accelerator.rs:1-100]()
+
+## v0.2.0 additions (Wiki Keeper refresh, main @ `3bc0bea`)
+
+`src/lib.rs` now declares five top-level modules besides the GPU layer: `bench` (benchmark manifests and regression budgets), `bitpacking`, `capability` (typed probe and execution policy), a private `error` (the shared `GpuError`), and `oracle` (scalar CPU references). The crate root re-exports the capability types alongside `GpuAccelerator`, `GpuBuffer`, `GpuContext`, `GpuError`, and `KernelModule`.
+
+```mermaid
+flowchart TD
+    L["lib.rs (crate root re-exports)"] --> CAP["capability: probe, policy, FallbackReason"]
+    L --> ERR["error: GpuError (shared)"]
+    L --> G{"cuda feature?"}
+    G -- "on" --> GPU["gpu/: context, kernel (PTX), memory, accelerator"]
+    G -- "off" --> STUB["gpu_stub (CPU-safe stand-ins)"]
+    L --> BP["bitpacking: host binary/ternary layouts"]
+    L --> OR["oracle: CPU references for tests"]
+    L --> BEN["bench: manifests, stats, budgets"]
+    GPU --> CAP
+    STUB --> CAP
+    GPU --> PTX["cu/*.cu compiled to PTX by build.rs"]
+```
+
+See [Capability Probe and Fallback Policy](2.4-Capability-Probe-and-Fallback-Policy) and [CPU Oracles and Differential Tests](6.3-CPU-Oracles-and-Differential-Tests).
