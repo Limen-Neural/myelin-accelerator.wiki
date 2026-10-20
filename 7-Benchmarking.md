@@ -60,3 +60,17 @@ Kernel executions are instrumented with NVIDIA Tools Extension (NVTX) ranges to 
 For full details on NVTX integration, profiling workflows, and contributor documentation, see [Profiling and Developer Tooling](#7.2).
 
 Sources: [examples/benchmark.rs:11-41](), [Cargo.toml:16-18]()
+
+## Baseline fixtures are repository-only
+
+The sanitized baseline `tests/fixtures/bench/manifest.sanitized.json` and the other files in `tests/fixtures/bench/` live in the git repository for CI and local regression checks; they are not in the Cargo crate archive ([#36](https://github.com/Limen-Neural/myelin-accelerator/pull/36), `docs/BENCHMARKS.md`). From a full clone:
+
+```bash
+cargo run --locked --example benchmark --features bench -- \
+  --baseline tests/fixtures/bench/manifest.sanitized.json \
+  --output /tmp/myelin-bench-cmp
+```
+
+From a crates.io or `cargo package` checkout, point `--baseline` at a `{prefix}.manifest.json` you produced earlier. `--baseline` is read-only, and the harness refuses an `--output` prefix that would overwrite it.
+
+*Section added 2026-10-20 by Wiki Keeper (Grok Bot) from main @ `6cdc3e4`.*
